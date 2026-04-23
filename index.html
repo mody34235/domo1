@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MuseAI — Context-Aware Music Generation System</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- BACKGROUND -->
+  <div class="bg-grid"></div>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+
+  <!-- ══════════════ HEADER ══════════════ -->
+  <header>
+    <div class="logo">
+      <div class="logo-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+        </svg>
+      </div>
+      <div>
+        <div class="logo-name">MuseAI</div>
+        <div class="logo-sub">Context-Aware Music Generation System</div>
+      </div>
+    </div>
+
+    <nav class="nav-pills">
+      <div class="nav-pill active" onclick="switchTab('generate',this)">
+        <span class="pill-icon">⚡</span> Generate
+      </div>
+      <div class="nav-pill" onclick="switchTab('evaluate',this)">
+        <span class="pill-icon">📊</span> Evaluate
+      </div>
+      <div class="nav-pill" onclick="switchTab('recommend',this)">
+        <span class="pill-icon">🔍</span> Discover
+      </div>
+      <div class="nav-pill" onclick="switchTab('pipeline',this)">
+        <span class="pill-icon">🔧</span> CI/CD Pipeline
+      </div>
+      <div class="nav-pill" onclick="switchTab('history',this)">
+        <span class="pill-icon">📁</span> History
+      </div>
+    </nav>
+
+    <div class="system-status">
+      <div class="status-badge live">
+        <span class="status-dot"></span>
+        <span>DEMO MODE</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══════════════ MAIN ══════════════ -->
+  <main>
+
+    <!-- ════ GENERATE TAB ════ -->
+    <div class="tab-panel active" id="tab-generate">
+      <div class="section-hero">
+        <div class="hero-tag">🎵 AI MUSIC GENERATION</div>
+        <h1>Compose with <em>Context Intelligence</em></h1>
+        <p>Configure your musical parameters below. The system uses context-aware ML models to generate lyrics, chord progressions, and synthesized audio — all processed locally in your browser.</p>
+      </div>
+
+      <div class="two-col">
+        <!-- LEFT INPUT -->
+        <div>
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">🎼 Song Parameters</div>
+              <div class="card-badge">INPUT CONFIG</div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Song Context / Theme</label>
+              <textarea class="form-textarea" id="songContext" rows="3"
+                placeholder="e.g. A melancholic song about missing someone on a rainy evening..."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Mood / Emotion</label>
+              <div class="mood-grid" id="moodGrid">
+                <div class="mood-chip selected" data-mood="Melancholic">😔 Melancholic</div>
+                <div class="mood-chip" data-mood="Euphoric">✨ Euphoric</div>
+                <div class="mood-chip" data-mood="Romantic">💕 Romantic</div>
+                <div class="mood-chip" data-mood="Angry">🔥 Angry</div>
+                <div class="mood-chip" data-mood="Peaceful">🌊 Peaceful</div>
+                <div class="mood-chip" data-mood="Nostalgic">🌅 Nostalgic</div>
+                <div class="mood-chip" data-mood="Epic">⚡ Epic</div>
+                <div class="mood-chip" data-mood="Mysterious">🌙 Mysterious</div>
+                <div class="mood-chip" data-mood="Playful">🎈 Playful</div>
+                <div class="mood-chip" data-mood="Motivational">💪 Motivational</div>
+              </div>
+            </div>
+
+            <div class="two-col-sm">
+              <div class="form-group">
+                <label class="form-label">Genre</label>
+                <select class="form-select" id="genre">
+                  <option>Pop</option><option>Rock</option><option>Hip-Hop</option>
+                  <option>R&amp;B</option><option>Folk</option><option>Jazz</option>
+                  <option>Electronic</option><option>Classical</option>
+                  <option>Country</option><option>Indie</option>
+                  <option>Metal</option><option>Lo-fi</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Key</label>
+                <select class="form-select" id="musicalKey">
+                  <option>C Major</option><option>A Minor</option>
+                  <option>G Major</option><option>E Minor</option>
+                  <option>D Major</option><option>B Minor</option>
+                  <option>F Major</option><option>F# Minor</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Instruments <span style="font-weight:400;color:var(--text3)">(toggle)</span></label>
+              <div class="instrument-grid" id="instrumentGrid">
+                <div class="inst-pill selected" data-inst="Piano">🎹 Piano</div>
+                <div class="inst-pill" data-inst="Acoustic Guitar">🎸 Guitar</div>
+                <div class="inst-pill selected" data-inst="Drums">🥁 Drums</div>
+                <div class="inst-pill" data-inst="Bass Guitar">🎸 Bass</div>
+                <div class="inst-pill" data-inst="Violin">🎻 Violin</div>
+                <div class="inst-pill" data-inst="Synthesizer">🎛 Synth</div>
+                <div class="inst-pill" data-inst="Cello">🎻 Cello</div>
+                <div class="inst-pill" data-inst="Trumpet">🎺 Trumpet</div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Song Structure</label>
+              <select class="form-select" id="structure">
+                <option>Verse - Chorus - Verse - Chorus - Bridge - Chorus</option>
+                <option>Intro - Verse - Pre-Chorus - Chorus - Verse - Chorus - Outro</option>
+                <option>Verse - Verse - Chorus - Verse - Chorus - Outro</option>
+                <option>A-A-B-A (Jazz Standard)</option>
+              </select>
+            </div>
+
+            <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="generateSong()" id="generateBtn">
+              <span>⚡</span> Generate Song
+            </button>
+          </div>
+
+          <!-- Model Info Card -->
+          <div class="card" style="margin-top:1.2rem">
+            <div class="card-header">
+              <div class="card-title">🧠 Model Architecture</div>
+              <div class="card-badge">MLOps</div>
+            </div>
+            <div class="model-pipeline">
+              <div class="model-step">
+                <div class="model-step-icon">📝</div>
+                <div class="model-step-info">
+                  <div class="model-step-name">Context Parser</div>
+                  <div class="model-step-desc">NLP → Intent extraction</div>
+                </div>
+                <div class="model-step-status ok">●</div>
+              </div>
+              <div class="model-arrow">→</div>
+              <div class="model-step">
+                <div class="model-step-icon">🎵</div>
+                <div class="model-step-info">
+                  <div class="model-step-name">Lyric Generator</div>
+                  <div class="model-step-desc">Transformer · Fine-tuned</div>
+                </div>
+                <div class="model-step-status ok">●</div>
+              </div>
+              <div class="model-arrow">→</div>
+              <div class="model-step">
+                <div class="model-step-icon">🎸</div>
+                <div class="model-step-info">
+                  <div class="model-step-name">Chord Model</div>
+                  <div class="model-step-desc">Music theory + LSTM</div>
+                </div>
+                <div class="model-step-status ok">●</div>
+              </div>
+              <div class="model-arrow">→</div>
+              <div class="model-step">
+                <div class="model-step-icon">🔊</div>
+                <div class="model-step-info">
+                  <div class="model-step-name">Audio Synth</div>
+                  <div class="model-step-desc">Web Audio API</div>
+                </div>
+                <div class="model-step-status ok">●</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT OUTPUT -->
+        <div>
+          <div class="loading-bar" id="genLoading"></div>
+
+          <div class="card" id="songInfoCard" style="display:none;margin-bottom:1.2rem">
+            <div class="card-header">
+              <div class="card-title">📌 Song Metadata</div>
+              <div class="card-badge">OUTPUT</div>
+            </div>
+            <div id="songInfoOutput"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">📝 Generated Lyrics</div>
+              <button class="btn btn-ghost btn-sm" onclick="copyOutput('lyricsOutput')">⎘ Copy</button>
+            </div>
+            <div class="output-section" id="lyricsOutput">
+              <span class="output-placeholder">Click "Generate Song" to see AI-composed lyrics here…</span>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:1.2rem">
+            <div class="card-header">
+              <div class="card-title">🎸 Chord Progression</div>
+              <button class="btn btn-ghost btn-sm" onclick="evaluateFromGenerate()">→ Evaluate</button>
+            </div>
+            <div id="chordsOutput" style="color:var(--text3);font-size:0.85rem">
+              Chord chart will appear after generation…
+            </div>
+          </div>
+
+          <!-- MUSIC PLAYER -->
+          <div class="card music-player" id="musicPlayerCard" style="display:none;margin-top:1.2rem">
+            <div class="card-header">
+              <div class="card-title">▶ Audio Engine</div>
+              <div class="card-badge">Web Audio API</div>
+            </div>
+            <div class="player-vis">
+              <canvas class="player-canvas" id="playerCanvas"></canvas>
+              <div class="player-idle-msg" id="playerIdleMsg">Press play to synthesize audio</div>
+            </div>
+            <div class="player-controls">
+              <button class="play-btn" id="playBtn" onclick="togglePlay()" disabled>▶</button>
+              <div class="player-info">
+                <div class="player-title" id="playerTitle">—</div>
+                <div class="player-sub"   id="playerSub">—</div>
+              </div>
+              <div class="player-vol">
+                <span class="vol-icon" onclick="toggleMute()">🔊</span>
+                <input type="range" class="vol-slider" min="0" max="100" value="72" oninput="setVolume(this.value)">
+              </div>
+            </div>
+            <div class="player-progress">
+              <span class="progress-time" id="timeElapsed">0:00</span>
+              <div class="progress-bar" onclick="seekMusic(event)">
+                <div class="progress-fill" id="progressFill"></div>
+              </div>
+              <span class="progress-time" id="timeTotal">0:00</span>
+            </div>
+            <div class="player-tempo-row">
+              <span style="font-size:0.7rem;color:var(--text3)">SPEED:</span>
+              <span class="tempo-chip" onclick="setTempo(0.6,this)">0.6×</span>
+              <span class="tempo-chip active-tempo" onclick="setTempo(1,this)">1×</span>
+              <span class="tempo-chip" onclick="setTempo(1.4,this)">1.4×</span>
+              <span class="tempo-chip" onclick="setTempo(1.8,this)">1.8×</span>
+              <span style="font-size:0.7rem;color:var(--text3);margin-left:0.6rem">STYLE:</span>
+              <span class="tempo-chip active-tempo" onclick="setStyle('full',this)">Full</span>
+              <span class="tempo-chip" onclick="setStyle('arp',this)">Arp</span>
+              <span class="tempo-chip" onclick="setStyle('melody',this)">Melody</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div><!-- end generate tab -->
+
+
+    <!-- ════ EVALUATE TAB ════ -->
+    <div class="tab-panel" id="tab-evaluate">
+      <div class="section-hero">
+        <div class="hero-tag">📊 AI EVALUATION ENGINE</div>
+        <h1>Critical <em>Analysis</em> Module</h1>
+        <p>Submit any lyrics for AI-powered quality scoring across mood accuracy, creativity, and overall composition quality.</p>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">📋 Song Input</div>
+              <div class="card-badge">EVALUATION</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Paste Lyrics</label>
+              <textarea class="form-textarea" id="evalLyrics" rows="8"
+                placeholder="Paste lyrics here to evaluate…"></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Intended Mood</label>
+              <input class="form-input" id="evalMood" placeholder="e.g. Melancholic, Euphoric, Romantic…">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Genre</label>
+              <select class="form-select" id="evalGenre">
+                <option>Pop</option><option>Rock</option><option>Hip-Hop</option>
+                <option>R&amp;B</option><option>Folk</option><option>Jazz</option>
+                <option>Electronic</option><option>Classical</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="evaluateSong()" id="evalBtn">
+              <span>📊</span> Evaluate Song
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="loading-bar" id="evalLoading"></div>
+          <div class="card" id="evalResultCard">
+            <div class="card-header">
+              <div class="card-title">🏆 Critical Analysis</div>
+              <div class="card-badge">AI CRITIC</div>
+            </div>
+            <div id="evalPlaceholder" style="color:var(--text3);font-size:0.86rem;padding:0.75rem 0">
+              Submit a song to receive AI-powered analysis…
+            </div>
+            <div id="scoreSection" style="display:none">
+              <div class="score-grid">
+                <div class="score-item">
+                  <div class="score-label">Mood Accuracy</div>
+                  <div class="score-value" id="scoreMood">—</div>
+                  <div class="score-bar"><div class="score-fill" id="fillMood" style="width:0%"></div></div>
+                </div>
+                <div class="score-item">
+                  <div class="score-label">Creativity</div>
+                  <div class="score-value" id="scoreCreativity">—</div>
+                  <div class="score-bar"><div class="score-fill" id="fillCreativity" style="width:0%"></div></div>
+                </div>
+                <div class="score-item">
+                  <div class="score-label">Overall Quality</div>
+                  <div class="score-value" id="scoreOverall">—</div>
+                  <div class="score-bar"><div class="score-fill" id="fillOverall" style="width:0%"></div></div>
+                </div>
+              </div>
+              <div style="margin-bottom:1rem">
+                <div class="form-label" style="margin-bottom:0.45rem">Critic's Feedback</div>
+                <div id="evalFeedback" style="background:var(--bg2);border-radius:var(--radius-sm);padding:1rem;font-size:0.88rem;line-height:1.75;border-left:3px solid var(--accent)"></div>
+              </div>
+              <div id="evalChords" style="display:none">
+                <div class="card-title" style="margin-bottom:0.65rem">🎸 Suggested Chords</div>
+                <div id="evalChordsOutput" class="chord-progression"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:1.2rem">
+            <div class="card-header">
+              <div class="card-title">📈 Evaluation History</div>
+            </div>
+            <div id="evalHistory" style="color:var(--text3);font-size:0.83rem">No evaluations yet.</div>
+          </div>
+        </div>
+      </div>
+    </div><!-- end evaluate tab -->
+
+
+    <!-- ════ DISCOVER TAB ════ -->
+    <div class="tab-panel" id="tab-recommend">
+      <div class="section-hero">
+        <div class="hero-tag">🔍 RECOMMENDATION ENGINE</div>
+        <h1>Discover Your <em>Sound</em></h1>
+        <p>Context-aware recommendation engine. Tell the system your mood and context — receive curated song matches with ML-computed similarity scores.</p>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">◈ Context Input</div>
+              <div class="card-badge">RECOMMEND</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">What are you feeling or doing?</label>
+              <textarea class="form-textarea" id="recContext" rows="3"
+                placeholder="e.g. Studying late at night, need focus music…"></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Preferred Mood</label>
+              <div class="mood-grid" id="recMoodGrid">
+                <div class="mood-chip" data-mood="Calm">🌿 Calm</div>
+                <div class="mood-chip selected" data-mood="Focused">🎯 Focused</div>
+                <div class="mood-chip" data-mood="Energetic">⚡ Energetic</div>
+                <div class="mood-chip" data-mood="Sad">🌧 Sad</div>
+                <div class="mood-chip" data-mood="Happy">☀️ Happy</div>
+                <div class="mood-chip" data-mood="Romantic">💕 Romantic</div>
+                <div class="mood-chip" data-mood="Angry">🔥 Angry</div>
+                <div class="mood-chip" data-mood="Nostalgic">🌅 Nostalgic</div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Preferred Genres</label>
+              <input class="form-input" id="recGenres" placeholder="e.g. Indie, Lo-fi, Classical…">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Artists you like</label>
+              <input class="form-input" id="recArtists" placeholder="e.g. Billie Eilish, Frank Ocean…">
+            </div>
+            <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="getRecommendations()" id="recBtn">
+              <span>🔍</span> Get Recommendations
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="loading-bar" id="recLoading"></div>
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">◈ Your Playlist</span>
+              <span id="recCount" style="font-size:0.75rem;color:var(--accent2)"></span>
+            </div>
+            <div id="recOutput" style="color:var(--text3);font-size:0.85rem;padding:0.5rem 0">
+              Your personalised recommendations will appear here…
+            </div>
+          </div>
+          <div class="card" style="margin-top:1.2rem">
+            <div class="card-header">
+              <div class="card-title">💡 Mood Analysis</div>
+            </div>
+            <div id="moodAnalysis" style="color:var(--text3);font-size:0.85rem">
+              Mood profile appears after recommendations…
+            </div>
+          </div>
+        </div>
+      </div>
+    </div><!-- end recommend tab -->
+
+
+    <!-- ════ CI/CD PIPELINE TAB ════ -->
+    <div class="tab-panel" id="tab-pipeline">
+      <div class="section-hero">
+        <div class="hero-tag">🔧 DEVOPS / MLOPS</div>
+        <h1>CI/CD <em>Pipeline</em> Dashboard</h1>
+        <p>Automated build, test, and deployment pipeline for the MuseAI system. Includes model validation, audio engine tests, and containerized deployment via Docker + GitHub Actions.</p>
+      </div>
+
+      <!-- Pipeline Status -->
+      <div class="pipeline-visual">
+        <div class="pipeline-stage done" id="ps1">
+          <div class="ps-icon">📦</div>
+          <div class="ps-label">Source</div>
+          <div class="ps-sub">Git Push / PR</div>
+          <div class="ps-status">✓ Triggered</div>
+        </div>
+        <div class="pipeline-line done" id="pl1"></div>
+        <div class="pipeline-stage done" id="ps2">
+          <div class="ps-icon">🔨</div>
+          <div class="ps-label">Build</div>
+          <div class="ps-sub">npm install + bundle</div>
+          <div class="ps-status">✓ 12s</div>
+        </div>
+        <div class="pipeline-line done" id="pl2"></div>
+        <div class="pipeline-stage done" id="ps3">
+          <div class="ps-icon">🧪</div>
+          <div class="ps-label">Test</div>
+          <div class="ps-sub">Unit + Integration</div>
+          <div class="ps-status">✓ 38s · 47 tests</div>
+        </div>
+        <div class="pipeline-line done" id="pl3"></div>
+        <div class="pipeline-stage done" id="ps4">
+          <div class="ps-icon">🐳</div>
+          <div class="ps-label">Docker</div>
+          <div class="ps-sub">Build + Push image</div>
+          <div class="ps-status">✓ 1m 04s</div>
+        </div>
+        <div class="pipeline-line done" id="pl4"></div>
+        <div class="pipeline-stage done" id="ps5">
+          <div class="ps-icon">🚀</div>
+          <div class="ps-label">Deploy</div>
+          <div class="ps-sub">Production / Staging</div>
+          <div class="ps-status">✓ Live</div>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" style="margin:0 auto 2rem;display:flex;gap:0.5rem;align-items:center" onclick="runPipeline()">
+        ▶ Simulate Pipeline Run
+      </button>
+
+      <div class="two-col">
+        <!-- Pipeline Run History -->
+        <div>
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">📋 Recent Runs</div>
+              <div class="card-badge">GitHub Actions</div>
+            </div>
+            <div class="run-list" id="runList">
+              <div class="run-item success">
+                <div class="run-icon">✓</div>
+                <div class="run-info">
+                  <div class="run-id">#47 · main · feat: audio engine v2</div>
+                  <div class="run-meta">2 min ago · 1m 58s · @demo-user</div>
+                </div>
+                <div class="run-badge success-badge">passed</div>
+              </div>
+              <div class="run-item success">
+                <div class="run-icon">✓</div>
+                <div class="run-info">
+                  <div class="run-id">#46 · main · fix: chord parser bug</div>
+                  <div class="run-meta">1 hr ago · 1m 42s · @demo-user</div>
+                </div>
+                <div class="run-badge success-badge">passed</div>
+              </div>
+              <div class="run-item fail">
+                <div class="run-icon">✗</div>
+                <div class="run-info">
+                  <div class="run-id">#45 · dev · refactor: recommendation model</div>
+                  <div class="run-meta">3 hr ago · 0m 28s · @demo-user</div>
+                </div>
+                <div class="run-badge fail-badge">failed</div>
+              </div>
+              <div class="run-item success">
+                <div class="run-icon">✓</div>
+                <div class="run-info">
+                  <div class="run-id">#44 · main · chore: update deps</div>
+                  <div class="run-meta">Yesterday · 1m 51s · @demo-user</div>
+                </div>
+                <div class="run-badge success-badge">passed</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Test Results -->
+          <div class="card" style="margin-top:1.2rem">
+            <div class="card-header">
+              <div class="card-title">🧪 Test Results</div>
+              <div class="card-badge">Jest · Vitest</div>
+            </div>
+            <div class="test-summary">
+              <div class="test-stat">
+                <div class="test-num green">44</div>
+                <div class="test-lbl">Passed</div>
+              </div>
+              <div class="test-stat">
+                <div class="test-num red">3</div>
+                <div class="test-lbl">Failed</div>
+              </div>
+              <div class="test-stat">
+                <div class="test-num amber">0</div>
+                <div class="test-lbl">Skipped</div>
+              </div>
+              <div class="test-stat">
+                <div class="test-num">94%</div>
+                <div class="test-lbl">Coverage</div>
+              </div>
+            </div>
+            <div class="test-list">
+              <div class="test-item pass">✓ Audio context initialisation</div>
+              <div class="test-item pass">✓ Chord parser — major/minor/dim</div>
+              <div class="test-item pass">✓ Mood chip selection logic</div>
+              <div class="test-item pass">✓ BPM parser edge cases</div>
+              <div class="test-item pass">✓ Tab navigation state</div>
+              <div class="test-item pass">✓ Recommendation score sort</div>
+              <div class="test-item fail">✗ Async lyric generation timeout</div>
+              <div class="test-item pass">✓ History session tracking</div>
+              <div class="test-item pass">✓ Volume/mute toggle</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right column -->
+        <div>
+          <!-- GitHub Actions YAML viewer -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">📄 Workflow Config</div>
+              <div class="card-badge">.github/workflows/ci.yml</div>
+            </div>
+            <pre class="code-block"><code><span class="yaml-key">name:</span> <span class="yaml-str">MuseAI CI/CD Pipeline</span>
+
+<span class="yaml-key">on:</span>
+  <span class="yaml-key">push:</span>
+    <span class="yaml-key">branches:</span> <span class="yaml-str">[ main, dev ]</span>
+  <span class="yaml-key">pull_request:</span>
+    <span class="yaml-key">branches:</span> <span class="yaml-str">[ main ]</span>
+
+<span class="yaml-key">jobs:</span>
+  <span class="yaml-key">build-and-test:</span>
+    <span class="yaml-key">runs-on:</span> <span class="yaml-str">ubuntu-latest</span>
+    <span class="yaml-key">steps:</span>
+      - <span class="yaml-key">uses:</span> <span class="yaml-str">actions/checkout@v4</span>
+      - <span class="yaml-key">uses:</span> <span class="yaml-str">actions/setup-node@v4</span>
+        <span class="yaml-key">with:</span>
+          <span class="yaml-key">node-version:</span> <span class="yaml-str">'20'</span>
+      - <span class="yaml-key">name:</span> <span class="yaml-str">Install dependencies</span>
+        <span class="yaml-key">run:</span> <span class="yaml-str">npm ci</span>
+      - <span class="yaml-key">name:</span> <span class="yaml-str">Run tests</span>
+        <span class="yaml-key">run:</span> <span class="yaml-str">npm test -- --coverage</span>
+      - <span class="yaml-key">name:</span> <span class="yaml-str">Lint check</span>
+        <span class="yaml-key">run:</span> <span class="yaml-str">npm run lint</span>
+
+  <span class="yaml-key">docker-build:</span>
+    <span class="yaml-key">needs:</span> <span class="yaml-str">build-and-test</span>
+    <span class="yaml-key">runs-on:</span> <span class="yaml-str">ubuntu-latest</span>
+    <span class="yaml-key">steps:</span>
+      - <span class="yaml-key">uses:</span> <span class="yaml-str">actions/checkout@v4</span>
+      - <span class="yaml-key">name:</span> <span class="yaml-str">Build Docker image</span>
+        <span class="yaml-key">run:</span> <span class="yaml-str">docker build -t museai:${{ github.sha }} .</span>
+      - <span class="yaml-key">name:</span> <span class="yaml-str">Push to registry</span>
+        <span class="yaml-key">run:</span> <span class="yaml-str">docker push ghcr.io/${{ github.repository }}/museai</span>
+
+  <span class="yaml-key">deploy:</span>
+    <span class="yaml-key">needs:</span> <span class="yaml-str">docker-build</span>
+    <span class="yaml-key">if:</span> <span class="yaml-str">github.ref == 'refs/heads/main'</span>
+    <span class="yaml-key">runs-on:</span> <span class="yaml-str">ubuntu-latest</span>
+    <span class="yaml-key">steps:</span>
+      - <span class="yaml-key">name:</span> <span class="yaml-str">Deploy to production</span>
+        <span class="yaml-key">run:</span> <span class="yaml-str">kubectl rollout restart deployment/museai</span></code></pre>
+          </div>
+
+          <!-- Docker Info -->
+          <div class="card" style="margin-top:1.2rem">
+            <div class="card-header">
+              <div class="card-title">🐳 Docker Config</div>
+              <div class="card-badge">Dockerfile</div>
+            </div>
+            <pre class="code-block"><code><span class="yaml-key">FROM</span> <span class="yaml-str">node:20-alpine</span>
+<span class="yaml-key">WORKDIR</span> <span class="yaml-str">/app</span>
+<span class="yaml-key">COPY</span> <span class="yaml-str">package*.json ./</span>
+<span class="yaml-key">RUN</span> <span class="yaml-str">npm ci --production</span>
+<span class="yaml-key">COPY</span> <span class="yaml-str">. .</span>
+<span class="yaml-key">EXPOSE</span> <span class="yaml-str">3000</span>
+<span class="yaml-key">CMD</span> <span class="yaml-str">["node", "server.js"]</span></code></pre>
+            <div class="deploy-metrics">
+              <div class="deploy-metric">
+                <div class="dm-val">48 MB</div>
+                <div class="dm-lbl">Image size</div>
+              </div>
+              <div class="deploy-metric">
+                <div class="dm-val">v1.4.2</div>
+                <div class="dm-lbl">Latest tag</div>
+              </div>
+              <div class="deploy-metric">
+                <div class="dm-val">3</div>
+                <div class="dm-lbl">Replicas</div>
+              </div>
+              <div class="deploy-metric">
+                <div class="dm-val">99.8%</div>
+                <div class="dm-lbl">Uptime</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div><!-- end pipeline tab -->
+
+
+    <!-- ════ HISTORY TAB ════ -->
+    <div class="tab-panel" id="tab-history">
+      <div class="section-hero">
+        <div class="hero-tag">📁 SESSION DATA</div>
+        <h1>Your Creative <em>Archive</em></h1>
+        <p>Session log of all generated songs and evaluations.</p>
+      </div>
+      <div class="two-col">
+        <div>
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">🎵 Generated Songs</div>
+            </div>
+            <div id="historyGenerated" style="color:var(--text3);font-size:0.83rem">No songs generated yet.</div>
+          </div>
+        </div>
+        <div>
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">📊 Evaluations</div>
+            </div>
+            <div id="historyEvaluated" style="color:var(--text3);font-size:0.83rem">No evaluations yet.</div>
+          </div>
+        </div>
+      </div>
+    </div><!-- end history tab -->
+
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-logo">MuseAI</span>
+      <span class="footer-sep">—</span>
+      <span>Context-Aware AI Music Generation &amp; Evaluation System</span>
+      <span class="footer-sep">|</span>
+      <span>M.Tech Project · DevOps &amp; MLOps Demo</span>
+      <span class="footer-sep">|</span>
+      <span class="footer-tech">Web Audio API · CI/CD · Docker · GitHub Actions</span>
+    </div>
+  </footer>
+
+</div><!-- end .app -->
+
+<script src="audio.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
